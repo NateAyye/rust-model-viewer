@@ -1,0 +1,17 @@
+[package]
+name = "rust-model-viewer"
+version = "0.1.0"
+edition = "2021"
+description = "Cross-platform 3D model viewer (OBJ) built with wgpu and winit"
+
+[dependencies]
+viewer-core = { path = "core" }
+# Pinned to the major versions this code was written against; wgpu in
+# particular changes its API between majors.
+wgpu = "25"
+winit = "0.30"
+pollster = "0.4"
+bytemuck = "1"
+
+[profile.release]
+lto = "thin"

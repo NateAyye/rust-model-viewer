@@ -1,0 +1,7 @@
+[package]
+name = "viewer-core"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free math, OBJ loading and camera logic for the Rust model viewer"
+
+[dependencies]
