@@ -223,7 +223,6 @@ impl Gpu {
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     resolve_target: None,
-                    depth_slice: None,
                     ops: wgpu::Operations {
                         // Linear values; the sRGB surface encodes them for display.
                         load: wgpu::LoadOp::Clear(wgpu::Color { r: 0.015, g: 0.017, b: 0.022, a: 1.0 }),

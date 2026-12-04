@@ -1,0 +1,36 @@
+name: Build executables
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev pkg-config
+
+      - name: Test core crate
+        run: cargo test --manifest-path core/Cargo.toml
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-model-viewer-${{ matrix.os }}
+          path: |
+            target/release/rust-model-viewer
+            target/release/rust-model-viewer.exe
+          if-no-files-found: ignore
